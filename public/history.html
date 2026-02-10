@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead History — LeadHunter</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <i data-lucide="target" class="logo-icon"></i>
+        <span class="logo-text">LeadHunter</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="history.html" class="nav-link active">Contacted Leads</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i data-lucide="users" class="section-icon"></i>
+          Contacted Leads
+        </h2>
+        <div class="section-actions" style="display: flex; gap: 12px; align-items: center;">
+          <label style="font-size: 14px; color: var(--text-secondary);">Filter by date:</label>
+          <input type="date" id="dateFrom" style="padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text);">
+          <span style="color: var(--text-secondary);">to</span>
+          <input type="date" id="dateTo" style="padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text);">
+          <button class="btn btn-sm btn-primary" onclick="applyDateFilter()">Filter</button>
+          <button class="btn btn-sm btn-outline" onclick="clearDateFilter()">Clear</button>
+        </div>
+      </div>
+
+      <div class="leads-table-wrapper">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Business</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Contact</th>
+              <th>Contacted On</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                Loading history...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="history.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

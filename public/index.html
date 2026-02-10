@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadHunter — Find Clients, Build Websites</title>
+  <meta name="description" content="Automated Google Maps lead scraper and cold email generator for freelance web builders">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <i data-lucide="target" class="logo-icon"></i>
+        <span class="logo-text">LeadHunter</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="history.html" class="nav-link">Contacted Leads</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Search Form Section -->
+    <section class="section" id="searchSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i data-lucide="search" class="section-icon"></i>
+          Find Businesses Without Websites
+        </h2>
+        <p class="section-subtitle">Scrape Google Maps for high-ticket businesses that need your services</p>
+      </div>
+
+      <form class="search-form" id="searchForm" onsubmit="handleSearch(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="e.g. Porto, Lisboa, London" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" placeholder="e.g. Portugal, United Kingdom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Business Category <span style="color: #9c9691; font-size: 13px;">(optional)</span></label>
+            <select id="category">
+              <option value="">All categories (high-ticket priority)</option>
+              <optgroup label="🏥 Healthcare">
+                <option value="dental clinic">Dental Clinic / Clínica Dentária</option>
+                <option value="medical clinic">Medical Clinic / Clínica Médica</option>
+                <option value="veterinary clinic">Veterinary Clinic / Clínica Veterinária</option>
+                <option value="physiotherapy">Physiotherapy / Fisioterapia</option>
+                <option value="psychology clinic">Psychology Clinic / Clínica de Psicologia</option>
+              </optgroup>
+              <optgroup label="⚖️ Professional Services">
+                <option value="law firm">Law Firm / Escritório de Advogados</option>
+                <option value="accounting firm">Accounting Firm / Escritório de Contabilidade</option>
+                <option value="real estate agency">Real Estate / Agência Imobiliária</option>
+                <option value="insurance agency">Insurance / Agência de Seguros</option>
+                <option value="consulting firm">Consulting / Consultoria</option>
+              </optgroup>
+              <optgroup label="🏗️ Construction & Design">
+                <option value="architecture firm">Architecture / Gabinete de Arquitetura</option>
+                <option value="construction company">Construction / Empresa de Construção</option>
+                <option value="interior design">Interior Design / Design de Interiores</option>
+              </optgroup>
+              <optgroup label="💇 Beauty & Wellness">
+                <option value="beauty salon">Beauty Salon / Salão de Beleza</option>
+                <option value="spa">Spa & Wellness</option>
+                <option value="barber shop">Barber Shop / Barbearia</option>
+              </optgroup>
+              <optgroup label="🏋️ Fitness & Lifestyle">
+                <option value="gym">Gym / Ginásio</option>
+                <option value="yoga studio">Yoga Studio / Estúdio de Yoga</option>
+                <option value="personal trainer">Personal Trainer</option>
+              </optgroup>
+              <optgroup label="📸 Creative">
+                <option value="photography studio">Photography / Estúdio de Fotografia</option>
+                <option value="graphic design studio">Graphic Design / Design Gráfico</option>
+                <option value="video production">Video Production / Produção de Vídeo</option>
+              </optgroup>
+              <optgroup label="🔧 Other">
+                <option value="auto repair shop">Auto Repair / Oficina Mecânica</option>
+                <option value="restaurant">Restaurant / Restaurante</option>
+                <option value="hotel">Hotel / Alojamento</option>
+                <option value="wedding venue">Wedding Venue / Espaço para Eventos</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group form-group-sm">
+            <label for="minRating">Min Rating</label>
+            <div class="slider-group">
+              <input type="range" id="minRating" min="1" max="5" step="0.5" value="4">
+              <span class="slider-value" id="ratingValue">4.0⭐</span>
+            </div>
+          </div>
+
+          <div class="form-group form-group-sm">
+            <label for="maxResults">Max Results</label>
+            <div class="slider-group">
+              <input type="range" id="maxResults" min="5" max="50" step="5" value="15">
+              <span class="slider-value" id="maxResultsValue">15</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="searchBtn">
+          <i data-lucide="search" class="btn-icon"></i>
+          <span class="btn-text">Search Google Maps</span>
+          <span class="btn-loader" style="display:none;"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Results Dashboard -->
+    <section class="section" id="resultsSection" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i data-lucide="bar-chart-3" class="section-icon"></i>
+          Leads Found
+          <span class="badge" id="leadCount">0</span>
+        </h2>
+        <div class="section-actions">
+          <button class="btn btn-sm btn-danger" onclick="clearLeads()">Clear All</button>
+        </div>
+      </div>
+
+      <div class="leads-table-wrapper">
+        <table class="leads-table" id="leadsTable">
+          <thead>
+            <tr>
+              <th class="th-check">#</th>
+              <th>Business</th>
+              <th>Rating</th>
+              <th>Reviews</th>
+              <th>Address</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
